@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的个人主页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .lang-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            z-index: 1000;
+        }
+        .lang-btn:hover {
+            background: #764ba2;
+        }
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            border-radius: 10px;
+        }
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        section {
+            background: white;
+            padding: 30px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        .info-item {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        .info-item strong {
+            color: #667eea;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .skill-tag {
+            background: #667eea;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+        .education-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .contact-item {
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        .contact-item a {
+            color: #667eea;
+            text-decoration: none;
+            margin-left: 10px;
+        }
+        .last-updated {
+            text-align: center;
+            color: #666;
+            margin: 20px 0;
+            font-size: 0.9em;
+        }
+        .en {
+            display: none;
+        }
+        body.en-mode .zh {
+            display: none;
+        }
+        body.en-mode .en {
+            display: block;
+        }
+        .zh, .en {
+            transition: all 0.3s;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <button class="lang-btn" onclick="toggleLanguage()">
+        <span class="zh">English</span>
+        <span class="en">中文</span>
+    </button>
+
+    <div class="container">
+        <!-- 头部 -->
+        <header>
+            <div class="zh">
+                <h1>张三</h1>
+                <p>北京大学 | 数据科学专业</p >
+            </div>
+            <div class="en">
+                <h1>Zhang San</h1>
+                <p>Peking University | Data Science</p >
+            </div>
+        </header>
+
+        <!-- 基本信息 -->
+        <section>
+            <div class="zh">
+                <h2>基本信息</h2>
+                <div class="info-grid">
+                    <div class="info-item"><strong>姓名</strong>张三</div>
+                    <div class="info-item"><strong>学校</strong>北京大学</div>
+                    <div class="info-item"><strong>专业</strong>数据科学</div>
+                    <div class="info-item"><strong>年级</strong>大三</div>
+                </div>
+            </div>
+            <div class="en">
+                <h2>Basic Info</h2>
+                <div class="info-grid">
+                    <div class="info-item"><strong>Name</strong>Zhang San</div>
+                    <div class="info-item"><strong>School</strong>Peking University</div>
+                    <div class="info-item"><strong>Major</strong>Data Science</div>
+                    <div class="info-item"><strong>Year</strong>Junior</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 研究兴趣 -->
+        <section>
+            <div class="zh">
+                <h2>研究兴趣</h2>
+                <p>机器学习、数据分析、人工智能</p >
+            </div>
+            <div class="en">
+                <h2>Research Interests</h2>
+                <p>Machine Learning, Data Analysis, AI</p >
+            </div>
+        </section>
+
+        <!-- 技能 -->
+        <section>
+            <div class="zh">
+                <h2>技能</h2>
+                <div class="skills">
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">数据分析</span>
+                    <span class="skill-tag">计量统计</span>
+                    <span class="skill-tag">写作</span>
+                </div>
+            </div>
+            <div class="en">
+                <h2>Skills</h2>
+                <div class="skills">
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">Data Analysis</span>
+                    <span class="skill-tag">Statistics</span>
+                    <span class="skill-tag">Writing</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 教育经历 -->
+        <section>
+            <div class="zh">
+                <h2>教育经历</h2>
+                <div class="education-item">
+                    <h3>北京大学 数据科学与大数据技术</h3>
+                    <p>2022-2026 | GPA: 3.8/4.0</p >
+                    <p>主修课程：Python程序设计、概率论、机器学习、数据挖掘、计量经济学</p >
+                </div>
+            </div>
+            <div class="en">
+                <h2>Education</h2>
+                <div class="education-item">
+                    <h3>Peking University - Data Science</h3>
+                    <p>2022-2026 | GPA: 3.8/4.0</p >
+                    <p>Courses: Python, Probability, Machine Learning, Data Mining, Econometrics</p >
+                </div>
+            </div>
+        </section>
+
+        <!-- 联系方式 -->
+        <section>
+            <div class="zh">
+                <h2>联系方式</h2>
+                <div class="contact-info">
+                    <div class="contact-item">📧 邮箱: zhangsan@example.com</div>
+                    <div class="contact-item">📱 电话: 123-4567-8901</div>
+                    <div class="contact-item">💻 GitHub: github.com/zhangsan</div>
+                </div>
+            </div>
+            <div class="en">
+                <h2>Contact</h2>
+                <div class="contact-info">
+                    <div class="contact-item">📧 Email: zhangsan@example.com</div>
+                    <div class="contact-item">📱 Phone: 123-4567-8901</div>
+                    <div class="contact-item">💻 GitHub: github.com/zhangsan</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 最后更新 -->
+        <div class="last-updated">
+            <span class="zh">最后更新：2024年2月</span>
+            <span class="en">Last Updated: Feb 2024</span>
+        </div>
+    </div>
+
+    <footer>
+        <span class="zh">© 2024 张三 | GitHub Pages</span>
+        <span class="en">© 2024 Zhang San | GitHub Pages</span>
+    </footer>
+
+    <script>
+        function toggleLanguage() {
+            document.body.classList.toggle('en-mode');
+        }
+    </script>
+</body>
+</html>
